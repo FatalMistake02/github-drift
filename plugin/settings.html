@@ -1,0 +1,97 @@
+<style>
+  .github-heading { margin: 0 0 6px; font-size: 22px; }
+  .github-copy { margin: 0 0 18px; color: rgba(255,255,255,.68); line-height: 1.45; }
+  .github-status { padding: 10px 12px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 7px; background: rgba(255,255,255,.05); }
+  .github-row { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.1); }
+  .github-row label { margin:0; }
+  .github-row p { margin:4px 0 0; color:rgba(255,255,255,.62); font-size:12px; }
+  .github-row .github-warning { color:#f4c26b; }
+  .github-row input[type="checkbox"] { width:18px; height:18px; margin:0; accent-color:#858585; }
+  .github-row select { width:132px; flex:0 0 132px; margin:0; }
+  .github-token { margin: 6px 0 4px; }
+  .github-link { color:#c6c6c6; }
+  .github-section { margin:24px 0 2px; font-size:16px; }
+</style>
+
+<h2 class="github-heading">GitHub</h2>
+
+
+
+<form>
+  <label for="token">Classic personal access token</label>
+  <div class="github-status">{tokenStatus}</div>
+  <input class="github-token" type="password" id="token" name="token" autocomplete="off" placeholder="Leave blank to keep the saved token">
+  <p class="github-copy">Use a classic token with the <code>notifications</code> scope. Add <code>repo</code> if private repositories should appear in rule suggestions. Fine-grained tokens are not supported by GitHub's notification-inbox API.</p>
+
+  <div class="github-row">
+    <div><label for="enabled">Enable GitHub notifications</label></div>
+    <input type="checkbox" id="enabled" name="enabled" {enabledChecked}>
+  </div>
+
+  <div class="github-row">
+    <div><label for="markReadOnClick">Mark read when opened</label><p>Clicking a Drift notification also marks its GitHub thread read.</p></div>
+    <input type="checkbox" id="markReadOnClick" name="markReadOnClick" {markReadOnClickChecked}>
+  </div>
+
+  <div class="github-row">
+    <div>
+      <label for="notifyExisting">Notify existing inbox items after reconnecting</label>
+      <p class="github-warning"><strong>Warning:</strong> A large existing inbox can make Drift lag while it catches up.</p>
+    </div>
+    <input type="checkbox" id="notifyExisting" name="notifyExisting" {notifyExistingChecked}>
+  </div>
+
+  <label for="defaultAction">Default action</label>
+  <select id="defaultAction" name="defaultAction">
+    <option value="send" {sendSelected}>Send notifications unless a Block rule matches</option>
+    <option value="block" {blockSelected}>Block notifications unless a Send rule matches</option>
+  </select>
+
+  <h3 class="github-section">Notification priorities</h3>
+
+  <div class="github-row">
+    <label for="pullRequestPriority">Pull requests</label>
+    <select id="pullRequestPriority" name="pullRequestPriority">{pullRequestPriorityOptions}</select>
+  </div>
+  <div class="github-row">
+    <label for="issuePriority">Issues</label>
+    <select id="issuePriority" name="issuePriority">{issuePriorityOptions}</select>
+  </div>
+  <div class="github-row">
+    <label for="commitPriority">Commits</label>
+    <select id="commitPriority" name="commitPriority">{commitPriorityOptions}</select>
+  </div>
+  <div class="github-row">
+    <label for="discussionPriority">Discussions</label>
+    <select id="discussionPriority" name="discussionPriority">{discussionPriorityOptions}</select>
+  </div>
+  <div class="github-row">
+    <label for="releasePriority">Releases</label>
+    <select id="releasePriority" name="releasePriority">{releasePriorityOptions}</select>
+  </div>
+  <div class="github-row">
+    <div><label for="workflowFailurePriority">Workflow failures</label><p>Detected from failed, cancelled, timed-out, or action-required check titles.</p></div>
+    <select id="workflowFailurePriority" name="workflowFailurePriority">{workflowFailurePriorityOptions}</select>
+  </div>
+  <div class="github-row">
+    <label for="workflowPriority">Other workflow notifications</label>
+    <select id="workflowPriority" name="workflowPriority">{workflowPriorityOptions}</select>
+  </div>
+  <div class="github-row">
+    <label for="securityPriority">Security alerts</label>
+    <select id="securityPriority" name="securityPriority">{securityPriorityOptions}</select>
+  </div>
+  <div class="github-row">
+    <div><label for="mentionPriority">Mentions and requests</label><p>Includes mentions, review requests, and deployment approval requests.</p></div>
+    <select id="mentionPriority" name="mentionPriority">{mentionPriorityOptions}</select>
+  </div>
+  <div class="github-row">
+    <label for="defaultPriority">Everything else</label>
+    <select id="defaultPriority" name="defaultPriority">{defaultPriorityOptions}</select>
+  </div>
+
+  <div class="github-row">
+    <div><label for="clearToken">Disconnect GitHub</label><p>Remove the encrypted token from this computer.</p></div>
+    <input type="checkbox" id="clearToken" name="clearToken" data-one-shot="true">
+  </div>
+</form>

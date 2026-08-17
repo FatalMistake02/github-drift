@@ -1,0 +1,6 @@
+{
+  "name": "GitHub",
+  "version": "0.1.0",
+  "description": "Shows the authenticated user's GitHub notification inbox in Drift.",
+  "icon": "assets/icon.svg"
+}

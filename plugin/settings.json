@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "markReadOnClick": true,
+  "notifyExisting": false,
+  "defaultAction": "send",
+  "pullRequestPriority": "normal",
+  "issuePriority": "normal",
+  "commitPriority": "normal",
+  "discussionPriority": "normal",
+  "releasePriority": "normal",
+  "workflowFailurePriority": "high",
+  "workflowPriority": "normal",
+  "securityPriority": "critical",
+  "mentionPriority": "high",
+  "defaultPriority": "normal"
+}
