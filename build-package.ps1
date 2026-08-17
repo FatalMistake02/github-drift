@@ -41,7 +41,8 @@ try {
         "GitHubPlugin.deps.json",
         "plugin.json",
         "settings.html",
-        "settings.json"
+        "settings.json",
+        "LICENSE"
     )
     foreach ($fileName in $packageFiles) {
         $sourcePath = Join-Path $buildDirectory $fileName

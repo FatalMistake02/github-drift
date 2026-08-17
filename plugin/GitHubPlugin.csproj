@@ -4,6 +4,8 @@
     <TargetFramework>net8.0</TargetFramework>
     <AssemblyName>GitHubPlugin</AssemblyName>
     <Version>0.1.0</Version>
+    <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
+    <Copyright>Copyright © 2026 Caleb Roche</Copyright>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
@@ -17,6 +19,7 @@
     <None Include="settings.html" CopyToOutputDirectory="PreserveNewest" />
     <None Include="settings.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="assets\icon.svg" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

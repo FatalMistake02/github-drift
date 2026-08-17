@@ -62,3 +62,9 @@ Choose **GitHub** as a rule's origin to match any combination of:
 Owner and repository fields include every repository returned for the token
 and support typing to filter their suggestions. The catalog refreshes in the
 background, so newly available repositories can take a little while to appear. A owner or repository does not have to be in the suggestions to work. You can type in any valid owner or repository.
+
+## License
+
+GitHub for Drift is licensed under the [Mozilla Public License 2.0](LICENSE).
+Copyright © 2026 Caleb Roche. The GitHub name and logo are trademarks of GitHub,
+Inc.; this project is not affiliated with or endorsed by GitHub.
